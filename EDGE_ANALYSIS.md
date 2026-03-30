@@ -19,7 +19,45 @@ From the screenshot, current market pricing:
 
 ---
 
-## The 3 Exploitable Edges
+## REALITY CHECK: Live Trading Data (Liu, March 2026)
+
+**This is the most important section. Read it before trading a single dollar.**
+
+A rigorous live trading study on these exact markets found:
+- **Paper trading:** 522x returns (incredible)
+- **Live trading:** -49.5% returns (Session 1), -13.4% (Session 2)
+- **Live win rate:** 25-27% (vs ~53% needed to break even after fees)
+- **Execution slippage:** 2-4 cents per contract in live markets vs zero in paper
+- **Conclusion:** "5-minute BTC binary options are efficiently priced at short horizons"
+
+**Why paper trading lies:**
+1. Paper trades assume you get the mid price — live trades cost half the spread (2-3 cents)
+2. Paper trades assume infinite liquidity — real books are thin ($5K-$50K per window)
+3. Paper trades ignore market impact — your order moves the price against you
+4. Fees on crypto markets are 1.8% effective at 50/50 pricing
+
+**The only consistently profitable approaches found in practice are:**
+1. **Sum arbitrage** (Up + Down < $1.00) — risk-free structural arb, $5-10K/day at scale
+2. **Latency arbitrage** (faster Binance feed → trade stale Polymarket quotes)
+3. **Last-second momentum** (final 30-60s of window when outcome is near-deterministic)
+
+All three require **speed infrastructure**, not better models.
+
+---
+
+## Polymarket Specifics (Verified)
+
+- **Resolution:** Chainlink Data Streams oracle snapshots (NOT last trade, NOT TWAP)
+- **Order book:** Hybrid-decentralized CLOB on Polygon — off-chain matching, on-chain settlement
+- **Crypto taker fee rate:** 0.072, effective ~1.8% at 50/50 pricing (makers pay zero)
+- **Speed bump:** Previously 500ms delay on taker orders — **removed Feb 2026**. Now latency is the only moat.
+- **Maker rebates:** 20-50% of collected fees redistributed daily to market makers
+- **API:** REST + WebSocket available (`py-clob-client`, `@polymarket/clob-client`, Rust SDK)
+- **Wash trading concern:** Columbia research found ~14% of wallets showing wash trading patterns (20-60% of volume)
+
+---
+
+## The 3 Theoretical Edges (Use With Caution)
 
 ### Edge 1: Volatility Regime Mispricing (Strongest)
 
